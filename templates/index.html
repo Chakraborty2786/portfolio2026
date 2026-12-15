@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahul Chakraborty | M.Tech Data Science Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="/static/css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top border-bottom nav-glass">
+    <div class="container">
+      <a class="navbar-brand fw-semibold d-flex align-items-center gap-2" href="#">
+        <span class="accent-dot"></span>
+        <span id="navName">Rahul Chakraborty</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-1" id="dynamicNav"></ul>
+        <div class="d-flex align-items-center gap-2 ms-lg-3 mt-2 mt-lg-0">
+          <a href="#contactSection" class="btn btn-sm btn-outline-primary">Contact</a>
+          <button class="btn btn-sm btn-outline-secondary" id="themeBtn" type="button" title="Toggle theme">
+            <i class="bi bi-moon-stars" id="themeIcon"></i>
+          </button>
+          <button class="btn btn-sm btn-dark" id="loginOpenBtn" type="button" data-bs-toggle="modal" data-bs-target="#authModal">
+            <i class="bi bi-lock"></i> Admin
+          </button>
+          <button class="btn btn-sm btn-outline-danger d-none" id="logoutBtn" type="button">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div id="adminBar" class="py-2 bg-primary text-white d-none">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="small"><i class="bi bi-shield-check me-1"></i>Admin editing enabled</span>
+      <div class="d-flex gap-2">
+        <button class="btn btn-sm btn-light fw-medium" type="button" onclick="openProfileModal()">
+          <i class="bi bi-person-gear"></i> Profile & Photo
+        </button>
+        <button class="btn btn-sm btn-warning fw-medium" type="button" onclick="openSectionModal()">
+          <i class="bi bi-plus-lg"></i> Add Section
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header class="py-5 border-bottom hero-surface">
+    <div class="container py-lg-2">
+      <div class="row align-items-center g-4">
+        <div class="col-md-3 text-center">
+          <img
+            id="avatarImg"
+            src="https://ui-avatars.com/api/?name=Rahul+Chakraborty&size=240&background=1e3a8a&color=ffffff"
+            alt="Rahul Chakraborty"
+            class="rounded-circle avatar-photo shadow-sm"
+          />
+        </div>
+        <div class="col-md-9">
+          <div class="badge rounded-pill text-bg-primary-subtle text-primary px-3 py-2 mb-2 fw-medium">
+            M.Tech Data Science &bull; Open to PhD & Research / ML Roles
+          </div>
+          <h1 class="display-6 fw-bold mb-2" id="heroName">Rahul Chakraborty</h1>
+          <p class="lead text-primary fw-medium fs-6 mb-3" id="heroHeadline"></p>
+          <p class="text-body-secondary mb-3" id="heroBio"></p>
+          <div id="interestBadges" class="d-flex flex-wrap gap-2 mb-4"></div>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <button id="downloadCvBtn" type="button" class="btn btn-primary btn-sm d-none" onclick="downloadCv()">
+              <i class="bi bi-file-earmark-pdf"></i> Download CV
+            </button>
+            <a href="#contactSection" class="btn btn-outline-primary btn-sm">
+              <i class="bi bi-envelope"></i> Send Email
+            </a>
+            <a id="linkedinBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm d-none">
+              <i class="bi bi-linkedin"></i> LinkedIn
+            </a>
+            <a id="githubBtn" href="#" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm d-none">
+              <i class="bi bi-github"></i> GitHub
+            </a>
+            <span class="text-body-secondary small ms-md-2">
+              <i class="bi bi-geo-alt text-primary"></i> <span id="heroLocation"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-5" id="sectionsRoot"></main>
+
+  <section id="contactSection" class="py-5 border-top bg-body-tertiary">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+              <h2 class="h4 fw-bold mb-1">Direct Contact</h2>
+              <p class="text-body-secondary small mb-4">
+                Send a message directly via SMTP for PhD supervision, research collaboration, or Data Science / ML roles.
+              </p>
+              <form id="contactForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-medium">Your Name</label>
+                    <input type="text" class="form-control" id="cName" required />
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-medium">Your Email</label>
+                    <input type="email" class="form-control" id="cEmail" required />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-medium">Subject</label>
+                    <input type="text" class="form-control" id="cSubject" required />
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label small fw-medium">Message</label>
+                    <textarea class="form-control" id="cMessage" rows="4" required></textarea>
+                  </div>
+                  <div class="col-12 d-flex align-items-center gap-3">
+                    <button type="submit" class="btn btn-primary" id="cSubmit">
+                      <i class="bi bi-send"></i> Send Message
+                    </button>
+                    <span id="cStatus" class="small"></span>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-4 border-top text-center text-body-secondary small">
+    <div class="container">
+      &copy; <span id="yearSpan"></span> <span id="footerName">Rahul Chakraborty</span> &middot; Flask, SQLAlchemy &amp; Bootstrap
+    </div>
+  </footer>
+
+  <!-- Auth & Password Reset Modal -->
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold" id="authTitle">Admin Sign In</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm">
+            <div class="mb-3">
+              <label class="form-label small fw-medium">Email</label>
+              <input type="email" class="form-control" id="loginEmail" value="rahul.chakraborty267@gmail.com" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-medium">Password</label>
+              <input type="password" class="form-control" id="loginPassword" required />
+            </div>
+            <div id="loginMsg" class="text-danger small mb-2"></div>
+            <div class="d-flex justify-content-between align-items-center">
+              <button type="submit" class="btn btn-primary">Sign In</button>
+              <button type="button" class="btn btn-link btn-sm text-decoration-none" onclick="switchAuthMode(true)">
+                Reset Password
+              </button>
+            </div>
+          </form>
+
+          <form id="resetForm" class="d-none">
+            <div class="mb-3">
+              <label class="form-label small fw-medium">Admin Email</label>
+              <div class="input-group">
+                <input type="email" class="form-control" id="resetEmail" value="rahul.chakraborty267@gmail.com" required />
+                <button type="button" class="btn btn-outline-primary" onclick="sendOtp()">Send OTP</button>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-medium">6-Digit OTP</label>
+              <input type="text" class="form-control" id="resetOtp" required />
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-medium">New Password (min 8 chars)</label>
+              <input type="password" class="form-control" id="resetPassword" minlength="8" required />
+            </div>
+            <div id="resetMsg" class="small mb-2"></div>
+            <div class="d-flex justify-content-between align-items-center">
+              <button type="submit" class="btn btn-success">Update Password</button>
+              <button type="button" class="btn btn-link btn-sm text-decoration-none" onclick="switchAuthMode(false)">
+                Back to Sign In
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal fade" id="profileModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <form class="modal-content" id="profileForm" enctype="multipart/form-data">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold">Edit Profile, Picture &amp; CV</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body row g-3">
+          <div class="col-md-6">
+            <label class="form-label small fw-medium">Full Name</label>
+            <input type="text" class="form-control" name="full_name" id="pName" required />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-medium">Location</label>
+            <input type="text" class="form-control" name="location" id="pLocation" />
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium">Headline</label>
+            <input type="text" class="form-control" name="headline" id="pHeadline" required />
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium">Bio / Research Summary</label>
+            <textarea class="form-control" name="bio" id="pBio" rows="3" required></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium">Research Interests (comma-separated)</label>
+            <input type="text" class="form-control" name="research_interests" id="pInterests" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-medium">SMTP Target Email</label>
+            <input type="email" class="form-control" name="email" id="pEmail" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-medium">LinkedIn URL</label>
+            <input type="url" class="form-control" name="linkedin_url" id="pLinkedin" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-medium">GitHub URL</label>
+            <input type="url" class="form-control" name="github_url" id="pGithub" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-medium">Profile Picture (PNG/JPG/WEBP)</label>
+            <input type="file" class="form-control" name="avatar" accept="image/*" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-medium">CV Document (PDF)</label>
+            <input type="file" class="form-control" name="cv_pdf" accept="application/pdf" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Section Modal -->
+  <div class="modal fade" id="sectionModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content" id="sectionForm">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold" id="sectionModalTitle">Section</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="secId" />
+          <div class="mb-3">
+            <label class="form-label small fw-medium">Section Title</label>
+            <input type="text" class="form-control" id="secTitle" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-medium">Subtitle</label>
+            <input type="text" class="form-control" id="secSubtitle" />
+          </div>
+          <div class="row g-2">
+            <div class="col-8">
+              <label class="form-label small fw-medium">Icon</label>
+              <select class="form-select" id="secIcon">
+                <option value="bi-mortarboard-fill">Education</option>
+                <option value="bi-journal-richtext">Publications / Conferences</option>
+                <option value="bi-briefcase-fill">Experience</option>
+                <option value="bi-cpu-fill">Projects</option>
+                <option value="bi-award-fill">Awards / Scholarships</option>
+                <option value="bi-patch-check-fill">Certifications</option>
+                <option value="bi-folder2-open">General</option>
+              </select>
+            </div>
+            <div class="col-4">
+              <label class="form-label small fw-medium">Order</label>
+              <input type="number" class="form-control" id="secOrder" value="0" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Section</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Subsection Modal -->
+  <div class="modal fade" id="subsectionModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <form class="modal-content" id="subsectionForm" enctype="multipart/form-data">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold" id="subModalTitle">Subsection Entry</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body row g-3">
+          <input type="hidden" id="subId" />
+          <input type="hidden" name="section_id" id="subSectionId" />
+          <div class="col-md-8">
+            <label class="form-label small fw-medium">Title</label>
+            <input type="text" class="form-control" name="title" id="subTitle" required />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-medium">Date / Period</label>
+            <input type="text" class="form-control" name="date_range" id="subDate" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-medium">Institution / Organization</label>
+            <input type="text" class="form-control" name="organization" id="subOrg" />
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-medium">Location</label>
+            <input type="text" class="form-control" name="location" id="subLocation" />
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-medium">Description</label>
+            <textarea class="form-control" name="description" id="subDesc" rows="3"></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-medium">External Link</label>
+            <input type="url" class="form-control" name="external_link" id="subLink" />
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-medium">Logo / Image</label>
+            <input type="file" class="form-control" name="logo" accept="image/*" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label small fw-medium">Order</label>
+            <input type="number" class="form-control" name="display_order" id="subOrder" value="0" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Proof Upload Modal -->
+  <div class="modal fade" id="proofModal" tabindex="-1">
+    <div class="modal-dialog">
+      <form class="modal-content" id="proofForm" enctype="multipart/form-data">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold">Attach Proof Document</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" name="section_id" id="proofSectionId" />
+          <input type="hidden" name="subsection_id" id="proofSubsectionId" />
+          <div class="mb-3">
+            <label class="form-label small fw-medium">Proof Title</label>
+            <input type="text" class="form-control" name="title" id="proofTitle" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-medium">File (PDF or Image)</label>
+            <input type="file" class="form-control" name="file" accept="application/pdf,image/*" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Upload Proof</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Proof Viewer Modal -->
+  <div class="modal fade" id="viewerModal" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-semibold" id="viewerTitle">Proof Document</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0 bg-dark text-center" id="viewerBody" style="min-height: 70vh;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
